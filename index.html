@@ -3,35 +3,49 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Medicina Inteligente</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f7f4;color:#193b2c}
-header{background:#087c50;color:white;padding:25px 18px;border-radius:0 0 20px 20px}
-header h1{margin:0;font-size:26px}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f7f3;color:#193b2c;padding-bottom:110px}
+header{background:linear-gradient(135deg,#075b3d,#0b9562);color:white;padding:24px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0}
 main{padding:18px}
 h2{color:#087c50}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.item{background:white;padding:22px 10px;border-radius:15px;text-align:center;border:1px solid #d6e7dc;box-shadow:0 2px 8px #0001;cursor:pointer}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:white;border:1px solid #d5e6db;border-radius:15px;padding:20px 8px;text-align:center;box-shadow:0 3px 9px #0001;cursor:pointer}
 .item span{font-size:30px}
 .item h3{font-size:15px;margin:10px 0 0}
-.item:active{background:#dff1e6}
-#conteudo{margin-top:22px}
-.card{background:white;padding:17px;border-radius:14px;border:1px solid #d6e7dc;margin-bottom:15px}
-label{display:block;font-weight:bold;margin-top:13px;font-size:14px}
-input,select,textarea{width:100%;padding:12px;margin-top:7px;border:1px solid #b9d2c2;border-radius:9px;font-size:15px;background:white}
+#conteudo{margin-top:20px}
+.card{background:white;border:1px solid #d5e6db;border-radius:15px;padding:16px;margin-bottom:15px}
+label{display:block;font-weight:bold;margin-top:13px}
+input,select,textarea{width:100%;padding:12px;margin-top:7px;border:1px solid #b9d2c2;border-radius:9px;font-size:15px}
 textarea{min-height:85px}
-button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:9px;background:#087c50;color:white;font-size:16px}
-.sec{background:#e2f0e7;color:#087c50}
-footer{text-align:center;padding:25px;color:#658272}
+button{border:0;border-radius:10px;padding:12px;background:#087c50;color:white;font-size:15px;cursor:pointer}
+.action{width:100%;margin-top:12px}
+.secondary{background:#e1f1e7;color:#087c50}
+.composer{position:fixed;bottom:10px;left:10px;right:10px;background:white;border:1px solid #d8e5dc;border-radius:28px;padding:8px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 15px #0002;z-index:10}
+.composer input{border:0;margin:0;min-width:0;flex:1;background:transparent;outline:none}
+.circle{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.plus{background:#edf5ef;color:#087c50}
+.mic{background:#087c50;color:white}
+.send{background:#e2f1e7;color:#087c50}
+.attach-menu{display:none;position:fixed;bottom:76px;left:15px;background:white;padding:10px;border-radius:15px;box-shadow:0 3px 18px #0003;z-index:20;width:210px}
+.attach-menu button{display:block;width:100%;text-align:left;background:white;color:#193b2c;margin:3px 0}
+.attach-menu button:active{background:#e7f4eb}
+#status{font-size:13px;color:#087c50;margin:5px 12px}
+#feba{position:fixed;right:14px;bottom:83px;background:#087c50;color:white;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:9;box-shadow:0 3px 12px #0003}
+footer{text-align:center;color:#698272;padding:25px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>Medicina Inteligente</h1>
-<p>Conhecimento e apoio à prática clínica.</p>
+<p>Conhecimento e apoio à prática clínica</p>
 </header>
+
 <main>
 <h2>Bem-vindo!</h2>
 <p>O que desejas fazer hoje?</p>
@@ -53,113 +67,142 @@ footer{text-align:center;padding:25px;color:#658272}
 
 <section id="conteudo"></section>
 </main>
+
+<div id="feba" onclick="abrir('feba')">🤖</div>
+
+<div id="attachMenu" class="attach-menu">
+<button onclick="escolher('foto')">📷 Enviar fotografia</button>
+<button onclick="escolher('video')">🎥 Enviar vídeo</button>
+<button onclick="escolher('ficheiro')">📎 Enviar ficheiro</button>
+</div>
+
+<input id="foto" type="file" accept="image/*" hidden onchange="anexo(this)">
+<input id="video" type="file" accept="video/*" hidden onchange="anexo(this)">
+<input id="ficheiro" type="file" hidden onchange="anexo(this)">
+
+<div class="composer">
+<button class="circle plus" onclick="menuAnexos()">+</button>
+<input id="mensagem" placeholder="Escrever uma mensagem..." onkeydown="if(event.key==='Enter')enviar()">
+<button class="circle mic" id="microfone" onclick="gravar()">🎙</button>
+<button class="circle send" onclick="enviar()">➤</button>
+</div>
+<div id="status"></div>
+
 <footer>Medicina Inteligente © 2026</footer>
 
 <script>
-function abrir(opcao){
-const area=document.getElementById("conteudo");
+let gravador;
+let partes=[];
+let gravando=false;
+let areaAtual="";
 
+function abrir(opcao){
+areaAtual=opcao;
+const area=document.getElementById("conteudo");
+document.getElementById("status").textContent="";
 if(opcao==="historia"){
 area.innerHTML=`
 <div class="card">
 <h2>História Clínica</h2>
 <label>Modelo da história clínica</label>
-<select id="modelo">
-<option>Medicina</option>
-<option>TMG</option>
-</select>
+<select id="modelo"><option>Medicina</option><option>TMG</option></select>
 <label>Faixa etária</label>
-<select id="idade">
-<option>Adulto</option>
-<option>Pediatria</option>
-</select>
+<select id="idade"><option>Adulto</option><option>Pediatria</option></select>
 <h3>Modo de elaboração</h3>
-<button onclick="modo('assistido')">Trabalho conjunto (assistido)</button>
-<button onclick="modo('automatico')">Modo automático</button>
+<button class="action" onclick="modo('assistido')">Trabalho conjunto (assistido)</button>
+<button class="action" onclick="modo('automatico')">Modo automático</button>
 </div>`;
 }
-
 else if(opcao==="diagnostico"){
-area.innerHTML=`
-<div class="card">
-<h2>Apoio ao Diagnóstico</h2>
-<label>Queixa principal</label>
-<textarea placeholder="Descreve a queixa principal..."></textarea>
-<label>Sinais e sintomas</label>
-<textarea placeholder="Introduz os sinais e sintomas..."></textarea>
-<label>Outras informações clínicas</label>
-<textarea placeholder="Introduz outros dados disponíveis..."></textarea>
-<button onclick="alert('A análise inteligente será integrada numa próxima etapa.')">Analisar caso clínico</button>
+area.innerHTML=`<div class="card"><h2>Apoio ao Diagnóstico</h2>
+<p>Introduz ou grava os dados do caso clínico na barra abaixo.</p>
 </div>`;
 }
-
 else if(opcao==="estudo"){
-area.innerHTML=`
-<div class="card">
-<h2>Estudo e Revisão</h2>
-<label>Área de estudo</label>
-<select>
-<option>Anatomia</option>
-<option>Fisiologia</option>
-<option>Bioquímica</option>
-<option>Medicina Interna</option>
-<option>Pediatria</option>
-<option>Farmacologia</option>
-<option>Outra</option>
-</select>
-<label>Tema que pretendes estudar</label>
-<input placeholder="Escreve o tema...">
-<button onclick="alert('O professor virtual será integrado numa próxima etapa.')">Começar estudo</button>
-<button class="sec" onclick="alert('A criação de mnemónicos será integrada numa próxima etapa.')">Criar um mnemónico</button>
+area.innerHTML=`<div class="card"><h2>Estudo e Revisão</h2>
+<p>Introduz ou grava o tema ou a dúvida que pretendes estudar.</p>
 </div>`;
 }
-
-else if(opcao==="feba"){
-area.innerHTML=`
-<div class="card">
-<h2>FEBA-T</h2>
-<p>Assistente inteligente da Medicina Inteligente.</p>
-<label>A tua pergunta</label>
-<textarea placeholder="Escreve a tua pergunta clínica ou académica..."></textarea>
-<button onclick="alert('A inteligência artificial FEBA-T será integrada numa próxima etapa.')">Enviar pergunta</button>
+else{
+area.innerHTML=`<div class="card"><h2>FEBA-T</h2>
+<p>Olá! Sou a FEBA-T. Como posso ajudar-te?</p>
+<p>Podes escrever, gravar áudio ou anexar conteúdos na barra abaixo.</p>
 </div>`;
 }
 area.scrollIntoView({behavior:"smooth"});
 }
 
 function modo(tipo){
-const area=document.getElementById("conteudo");
 const modelo=document.getElementById("modelo").value;
 const idade=document.getElementById("idade").value;
-
+const area=document.getElementById("conteudo");
 if(tipo==="assistido"){
-area.innerHTML=`
-<div class="card">
-<h2>História Clínica Assistida</h2>
-<p>Modelo: ${modelo} | ${idade}</p>
+area.innerHTML=`<div class="card"><h2>História Clínica Assistida</h2>
+<p>${modelo} | ${idade}</p>
 <label>Identificação do paciente</label>
 <textarea placeholder="Nome, idade, sexo, proveniência..."></textarea>
 <label>Queixa principal</label>
 <input placeholder="Queixa principal">
-<label>História da doença actual</label>
-<textarea placeholder="Descreve os sintomas, início, evolução e características..."></textarea>
-<button onclick="alert('A elaboração da história clínica com IA será integrada numa próxima etapa.')">Continuar</button>
-<button class="sec" onclick="abrir('historia')">Voltar</button>
-</div>`;
+<p>Continua a fornecer os dados por mensagem ou áudio na barra abaixo.</p>
+<button class="action secondary" onclick="abrir('historia')">Voltar</button></div>`;
 }else{
-area.innerHTML=`
-<div class="card">
-<h2>História Clínica Automática</h2>
-<p>Modelo: ${modelo} | ${idade}</p>
+area.innerHTML=`<div class="card"><h2>História Clínica Automática</h2>
+<p>${modelo} | ${idade}</p>
 <label>Identificação do paciente</label>
-<textarea placeholder="Introduz a identificação ou deixa para gerar depois..."></textarea>
+<textarea placeholder="Introduz a identificação ou deixa para preencher depois..."></textarea>
 <label>Diagnóstico pretendido</label>
 <input placeholder="Escreve o diagnóstico pretendido">
-<button onclick="alert('A elaboração automática com IA será integrada numa próxima etapa.')">Iniciar elaboração</button>
-<button class="sec" onclick="abrir('historia')">Voltar</button>
-</div>`;
+<p>Podes também fornecer mais informações na barra abaixo.</p>
+<button class="action secondary" onclick="abrir('historia')">Voltar</button></div>`;
 }
-area.scrollIntoView({behavior:"smooth"});
+}
+
+function menuAnexos(){
+const m=document.getElementById("attachMenu");
+m.style.display=m.style.display==="block"?"none":"block";
+}
+function escolher(tipo){
+document.getElementById("attachMenu").style.display="none";
+document.getElementById(tipo).click();
+}
+function anexo(campo){
+if(campo.files.length){
+document.getElementById("status").textContent="Ficheiro seleccionado: "+campo.files[0].name+". O envio para a IA será integrado posteriormente.";
+}
+}
+function gravar(){
+if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+alert("Este navegador não permite gravar áudio nesta página.");
+return;
+}
+if(gravando){
+gravador.stop();
+return;
+}
+navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+partes=[];
+gravador=new MediaRecorder(stream);
+gravador.ondataavailable=e=>partes.push(e.data);
+gravador.onstop=()=>{
+const audio=new Blob(partes,{type:gravador.mimeType});
+document.getElementById("status").textContent="Gravação concluída ("+Math.round(audio.size/1024)+" KB). O envio para a IA será integrado posteriormente.";
+stream.getTracks().forEach(t=>t.stop());
+};
+gravador.start();
+gravando=true;
+document.getElementById("microfone").textContent="■";
+document.getElementById("status").textContent="A gravar... toca novamente para terminar.";
+}).catch(()=>alert("É necessário permitir o acesso ao microfone."));
+if(gravando){
+gravando=false;
+document.getElementById("microfone").textContent="🎙";
+}
+}
+function enviar(){
+const campo=document.getElementById("mensagem");
+if(!campo.value.trim())return;
+document.getElementById("status").textContent="Mensagem preparada: "+campo.value+". A ligação à inteligência artificial será integrada posteriormente.";
+campo.value="";
 }
 </script>
 </body>

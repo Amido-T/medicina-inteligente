@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -5,512 +6,161 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medicina Inteligente</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f8f5;
-  color: #183b2b;
-}
-header {
-  background: #087c50;
-  color: white;
-  padding: 24px 18px;
-  border-radius: 0 0 20px 20px;
-}
-header h1 {
-  margin: 0;
-  font-size: 25px;
-}
-header p {
-  margin-bottom: 0;
-}
-main {
-  padding: 20px;
-}
-h2 {
-  color: #087c50;
-}
-.menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.item {
-  background: white;
-  padding: 20px 12px;
-  border-radius: 15px;
-  box-shadow: 0 2px 9px #00000010;
-  text-align: center;
-  border: 1px solid #dcebe1;
-  cursor: pointer;
-}
-.item span {
-  font-size: 28px;
-}
-.item h3 {
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-button {
-  background: #087c50;
-  color: white;
-  border: none;
-  padding: 13px;
-  border-radius: 10px;
-  width: 100%;
-  font-size: 16px;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #668273;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7f4;color:#193b2c}
+header{background:#087c50;color:white;padding:25px 18px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:26px}
+main{padding:18px}
+h2{color:#087c50}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{background:white;padding:22px 10px;border-radius:15px;text-align:center;border:1px solid #d6e7dc;box-shadow:0 2px 8px #0001;cursor:pointer}
+.item span{font-size:30px}
+.item h3{font-size:15px;margin:10px 0 0}
+.item:active{background:#dff1e6}
+#conteudo{margin-top:22px}
+.card{background:white;padding:17px;border-radius:14px;border:1px solid #d6e7dc;margin-bottom:15px}
+label{display:block;font-weight:bold;margin-top:13px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;margin-top:7px;border:1px solid #b9d2c2;border-radius:9px;font-size:15px;background:white}
+textarea{min-height:85px}
+button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:9px;background:#087c50;color:white;font-size:16px}
+.sec{background:#e2f0e7;color:#087c50}
+footer{text-align:center;padding:25px;color:#658272}
 </style>
 </head>
 <body>
-
 <header>
 <h1>Medicina Inteligente</h1>
 <p>Conhecimento e apoio à prática clínica.</p>
 </header>
-
 <main>
 <h2>Bem-vindo!</h2>
 <p>O que desejas fazer hoje?</p>
 
 <div class="menu">
 <div class="item" onclick="abrir('historia')">
-<span>🩺</span>
-<h3>História Clínica</h3>
+<span>🩺</span><h3>História Clínica</h3>
 </div>
-
 <div class="item" onclick="abrir('diagnostico')">
-<span>🔬</span>
-<h3>Apoio ao Diagnóstico</h3>
+<span>🔬</span><h3>Apoio ao Diagnóstico</h3>
 </div>
-
 <div class="item" onclick="abrir('estudo')">
-<span>📚</span>
-<h3>Estudo e Revisão</h3>
+<span>📚</span><h3>Estudo e Revisão</h3>
 </div>
-
 <div class="item" onclick="abrir('feba')">
-<span>🤖</span>
-<h3>FEBA-T</h3>
+<span>🤖</span><h3>FEBA-T</h3>
 </div>
 </div>
 
 <section id="conteudo"></section>
 </main>
-
-<footer>
-Medicina Inteligente © 2026
-</footer>
+<footer>Medicina Inteligente © 2026</footer>
 
 <script>
-function abrir(opcao) {
-const nomes = {
-historia: "História Clínica",
-diagnostico: "Apoio ao Diagnóstico",
-estudo: "Estudo e Revisão",
-feba: "FEBA-T"
-};
+function abrir(opcao){
+const area=document.getElementById("conteudo");
 
-document.getElementById("conteudo").innerHTML =
-"<h2>" + nomes[opcao] + "</h2>" +
-"<p>Área de desenvolvimento da aplicação.</p>";
+if(opcao==="historia"){
+area.innerHTML=`
+<div class="card">
+<h2>História Clínica</h2>
+<label>Modelo da história clínica</label>
+<select id="modelo">
+<option>Medicina</option>
+<option>TMG</option>
+</select>
+<label>Faixa etária</label>
+<select id="idade">
+<option>Adulto</option>
+<option>Pediatria</option>
+</select>
+<h3>Modo de elaboração</h3>
+<button onclick="modo('assistido')">Trabalho conjunto (assistido)</button>
+<button onclick="modo('automatico')">Modo automático</button>
+</div>`;
+}
+
+else if(opcao==="diagnostico"){
+area.innerHTML=`
+<div class="card">
+<h2>Apoio ao Diagnóstico</h2>
+<label>Queixa principal</label>
+<textarea placeholder="Descreve a queixa principal..."></textarea>
+<label>Sinais e sintomas</label>
+<textarea placeholder="Introduz os sinais e sintomas..."></textarea>
+<label>Outras informações clínicas</label>
+<textarea placeholder="Introduz outros dados disponíveis..."></textarea>
+<button onclick="alert('A análise inteligente será integrada numa próxima etapa.')">Analisar caso clínico</button>
+</div>`;
+}
+
+else if(opcao==="estudo"){
+area.innerHTML=`
+<div class="card">
+<h2>Estudo e Revisão</h2>
+<label>Área de estudo</label>
+<select>
+<option>Anatomia</option>
+<option>Fisiologia</option>
+<option>Bioquímica</option>
+<option>Medicina Interna</option>
+<option>Pediatria</option>
+<option>Farmacologia</option>
+<option>Outra</option>
+</select>
+<label>Tema que pretendes estudar</label>
+<input placeholder="Escreve o tema...">
+<button onclick="alert('O professor virtual será integrado numa próxima etapa.')">Começar estudo</button>
+<button class="sec" onclick="alert('A criação de mnemónicos será integrada numa próxima etapa.')">Criar um mnemónico</button>
+</div>`;
+}
+
+else if(opcao==="feba"){
+area.innerHTML=`
+<div class="card">
+<h2>FEBA-T</h2>
+<p>Assistente inteligente da Medicina Inteligente.</p>
+<label>A tua pergunta</label>
+<textarea placeholder="Escreve a tua pergunta clínica ou académica..."></textarea>
+<button onclick="alert('A inteligência artificial FEBA-T será integrada numa próxima etapa.')">Enviar pergunta</button>
+</div>`;
+}
+area.scrollIntoView({behavior:"smooth"});
+}
+
+function modo(tipo){
+const area=document.getElementById("conteudo");
+const modelo=document.getElementById("modelo").value;
+const idade=document.getElementById("idade").value;
+
+if(tipo==="assistido"){
+area.innerHTML=`
+<div class="card">
+<h2>História Clínica Assistida</h2>
+<p>Modelo: ${modelo} | ${idade}</p>
+<label>Identificação do paciente</label>
+<textarea placeholder="Nome, idade, sexo, proveniência..."></textarea>
+<label>Queixa principal</label>
+<input placeholder="Queixa principal">
+<label>História da doença actual</label>
+<textarea placeholder="Descreve os sintomas, início, evolução e características..."></textarea>
+<button onclick="alert('A elaboração da história clínica com IA será integrada numa próxima etapa.')">Continuar</button>
+<button class="sec" onclick="abrir('historia')">Voltar</button>
+</div>`;
+}else{
+area.innerHTML=`
+<div class="card">
+<h2>História Clínica Automática</h2>
+<p>Modelo: ${modelo} | ${idade}</p>
+<label>Identificação do paciente</label>
+<textarea placeholder="Introduz a identificação ou deixa para gerar depois..."></textarea>
+<label>Diagnóstico pretendido</label>
+<input placeholder="Escreve o diagnóstico pretendido">
+<button onclick="alert('A elaboração automática com IA será integrada numa próxima etapa.')">Iniciar elaboração</button>
+<button class="sec" onclick="abrir('historia')">Voltar</button>
+</div>`;
+}
+area.scrollIntoView({behavior:"smooth"});
 }
 </script>
-
-</body>
-</html><!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Medicina Inteligente</title>
-<style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f8f5;
-  color: #183b2b;
-}
-header {
-  background: #087c50;
-  color: white;
-  padding: 24px 18px;
-  border-radius: 0 0 20px 20px;
-}
-header h1 {
-  margin: 0;
-  font-size: 25px;
-}
-header p {
-  margin-bottom: 0;
-}
-main {
-  padding: 20px;
-}
-h2 {
-  color: #087c50;
-}
-.menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.item {
-  background: white;
-  padding: 20px 12px;
-  border-radius: 15px;
-  box-shadow: 0 2px 9px #00000010;
-  text-align: center;
-  border: 1px solid #dcebe1;
-  cursor: pointer;
-}
-.item span {
-  font-size: 28px;
-}
-.item h3 {
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-button {
-  background: #087c50;
-  color: white;
-  border: none;
-  padding: 13px;
-  border-radius: 10px;
-  width: 100%;
-  font-size: 16px;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #668273;
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>Medicina Inteligente</h1>
-<p>Conhecimento e apoio à prática clínica.</p>
-</header>
-
-<main>
-<h2>Bem-vindo!</h2>
-<p>O que desejas fazer hoje?</p>
-
-<div class="menu">
-<div class="item" onclick="abrir('historia')">
-<span>🩺</span>
-<h3>História Clínica</h3>
-</div>
-
-<div class="item" onclick="abrir('diagnostico')">
-<span>🔬</span>
-<h3>Apoio ao Diagnóstico</h3>
-</div>
-
-<div class="item" onclick="abrir('estudo')">
-<span>📚</span>
-<h3>Estudo e Revisão</h3>
-</div>
-
-<div class="item" onclick="abrir('feba')">
-<span>🤖</span>
-<h3>FEBA-T</h3>
-</div>
-</div>
-
-<section id="conteudo"></section>
-</main>
-
-<footer>
-Medicina Inteligente © 2026
-</footer>
-
-<script>
-function abrir(opcao) {
-const nomes = {
-historia: "História Clínica",
-diagnostico: "Apoio ao Diagnóstico",
-estudo: "Estudo e Revisão",
-feba: "FEBA-T"
-};
-
-document.getElementById("conteudo").innerHTML =
-"<h2>" + nomes[opcao] + "</h2>" +
-"<p>Área de desenvolvimento da aplicação.</p>";
-}
-</script>
-
-</body>
-</html><!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Medicina Inteligente</title>
-<style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f8f5;
-  color: #183b2b;
-}
-header {
-  background: #087c50;
-  color: white;
-  padding: 24px 18px;
-  border-radius: 0 0 20px 20px;
-}
-header h1 {
-  margin: 0;
-  font-size: 25px;
-}
-header p {
-  margin-bottom: 0;
-}
-main {
-  padding: 20px;
-}
-h2 {
-  color: #087c50;
-}
-.menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.item {
-  background: white;
-  padding: 20px 12px;
-  border-radius: 15px;
-  box-shadow: 0 2px 9px #00000010;
-  text-align: center;
-  border: 1px solid #dcebe1;
-  cursor: pointer;
-}
-.item span {
-  font-size: 28px;
-}
-.item h3 {
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-button {
-  background: #087c50;
-  color: white;
-  border: none;
-  padding: 13px;
-  border-radius: 10px;
-  width: 100%;
-  font-size: 16px;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #668273;
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>Medicina Inteligente</h1>
-<p>Conhecimento e apoio à prática clínica.</p>
-</header>
-
-<main>
-<h2>Bem-vindo!</h2>
-<p>O que desejas fazer hoje?</p>
-
-<div class="menu">
-<div class="item" onclick="abrir('historia')">
-<span>🩺</span>
-<h3>História Clínica</h3>
-</div>
-
-<div class="item" onclick="abrir('diagnostico')">
-<span>🔬</span>
-<h3>Apoio ao Diagnóstico</h3>
-</div>
-
-<div class="item" onclick="abrir('estudo')">
-<span>📚</span>
-<h3>Estudo e Revisão</h3>
-</div>
-
-<div class="item" onclick="abrir('feba')">
-<span>🤖</span>
-<h3>FEBA-T</h3>
-</div>
-</div>
-
-<section id="conteudo"></section>
-</main>
-
-<footer>
-Medicina Inteligente © 2026
-</footer>
-
-<script>
-function abrir(opcao) {
-const nomes = {
-historia: "História Clínica",
-diagnostico: "Apoio ao Diagnóstico",
-estudo: "Estudo e Revisão",
-feba: "FEBA-T"
-};
-
-document.getElementById("conteudo").innerHTML =
-"<h2>" + nomes[opcao] + "</h2>" +
-"<p>Área de desenvolvimento da aplicação.</p>";
-}
-</script>
-
-</body>
-</html><!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Medicina Inteligente</title>
-<style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f8f5;
-  color: #183b2b;
-}
-header {
-  background: #087c50;
-  color: white;
-  padding: 24px 18px;
-  border-radius: 0 0 20px 20px;
-}
-header h1 {
-  margin: 0;
-  font-size: 25px;
-}
-header p {
-  margin-bottom: 0;
-}
-main {
-  padding: 20px;
-}
-h2 {
-  color: #087c50;
-}
-.menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.item {
-  background: white;
-  padding: 20px 12px;
-  border-radius: 15px;
-  box-shadow: 0 2px 9px #00000010;
-  text-align: center;
-  border: 1px solid #dcebe1;
-  cursor: pointer;
-}
-.item span {
-  font-size: 28px;
-}
-.item h3 {
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-button {
-  background: #087c50;
-  color: white;
-  border: none;
-  padding: 13px;
-  border-radius: 10px;
-  width: 100%;
-  font-size: 16px;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #668273;
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>Medicina Inteligente</h1>
-<p>Conhecimento e apoio à prática clínica.</p>
-</header>
-
-<main>
-<h2>Bem-vindo!</h2>
-<p>O que desejas fazer hoje?</p>
-
-<div class="menu">
-<div class="item" onclick="abrir('historia')">
-<span>🩺</span>
-<h3>História Clínica</h3>
-</div>
-
-<div class="item" onclick="abrir('diagnostico')">
-<span>🔬</span>
-<h3>Apoio ao Diagnóstico</h3>
-</div>
-
-<div class="item" onclick="abrir('estudo')">
-<span>📚</span>
-<h3>Estudo e Revisão</h3>
-</div>
-
-<div class="item" onclick="abrir('feba')">
-<span>🤖</span>
-<h3>FEBA-T</h3>
-</div>
-</div>
-
-<section id="conteudo"></section>
-</main>
-
-<footer>
-Medicina Inteligente © 2026
-</footer>
-
-<script>
-function abrir(opcao) {
-const nomes = {
-historia: "História Clínica",
-diagnostico: "Apoio ao Diagnóstico",
-estudo: "Estudo e Revisão",
-feba: "FEBA-T"
-};
-
-document.getElementById("conteudo").innerHTML =
-"<h2>" + nomes[opcao] + "</h2>" +
-"<p>Área de desenvolvimento da aplicação.</p>";
-}
-</script>
-
 </body>
 </html>
-
-
-
